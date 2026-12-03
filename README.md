@@ -2,7 +2,7 @@
 
 Research notes on the broken mosquito screen problem (BMS), monotone Boolean circuits, and the information carried by the number of edges in a graph. These notes were developed and checked with substantial AI assistance. They are preliminary and have not been peer-reviewed.
 
-New to the problem? [Read the English beginner’s guide](beginner-guide.md). It starts with 14 vertices and works through the example one edge at a time.
+[Witnesses and edge counts in the broken mosquito screen problem](guide.md) walks through the counterexample, then uses the same 14-vertex graph problem to explain why knowing the edge count modulo $Q$ can change what a monotone circuit can compute efficiently.
 
 ## A counterexample to Theorem 3.8 of arXiv:2612.04069v1
 
