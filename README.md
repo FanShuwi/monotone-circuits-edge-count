@@ -8,6 +8,7 @@ In §3.1, the enumeration is allowed to depend on the particular witness. Fix an
 
 ## Research notes / 研究笔记
 
+- [从十四个点说起（中文导读）](beginner-guide.md) — A first reading with worked examples.
 - [核验报告与完整推导](bms_prior_art_audit.md) — Start here for the strongest bound, the extension to CLIQUE, and the comparison with prior work.
 - [总边数能给电路多少帮助？](bms_weight_advice.md) — Weight advice, the original matching-based construction, and the algorithm for graphs close to a sparsest witness.
 - [完整 BMS 的有限否定电路下界](bms_negation_bound.md) — The construction for circuits with a limited number of NOT gates.
