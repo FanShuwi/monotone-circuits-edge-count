@@ -1,10 +1,10 @@
 # 总边数取模能给单调电路多少帮助？
 
-2026 年 12 月 3 日的查重与证明核验。本文记录可复查的推导、已有工作的归属，以及公开时适合主张的范围。新推论尚未经同行评议或形式化验证。
+2026 年 12 月 3 日的查重与证明核验。本文记录可复查的推导、已有工作的归属，以及这些推导支持的结论。新推论尚未经同行评议或形式化验证。
 
 ## Voda 预印本的反例
 
-Voda 的 §3.1 允许枚举函数同时依赖见证 δ 和步号 q。给所有可能的边固定一个全序。每个极小见证 δ 恰有 $W=(m-1)\binom m2+\binom{m-2}2$ 条边。取 $q_{\max}=W-1$，对 $q=0,\dots,W-1$ 返回 δ 的前 $q+1$ 条边。第一项一个元素、随后每次增加一个、嵌套且并集为 δ。由此 $q_{\max}+1=W=\Theta(m^3)$。§3.8 对每一个这样的系统要求 $q_{\max}+1\ge(3/4)1.8^{\lfloor\sqrt{m/8}\rfloor}$，两式对充分大的 m 矛盾。§5 的最后一步直接引用了这个全称定理。公开纠错只需这段论证。[Voda，§3.1](https://arxiv.org/html/2612.04069v1#S3.SS1) · [§3.8](https://arxiv.org/html/2612.04069v1#S3.SS8)
+Voda 的 §3.1 允许枚举函数同时依赖见证 δ 和步号 q。给所有可能的边固定一个全序。每个极小见证 δ 恰有 $W=(m-1)\binom m2+\binom{m-2}2$ 条边。取 $q_{\max}=W-1$，对 $q=0,\dots,W-1$ 返回 δ 的前 $q+1$ 条边。第一项一个元素、随后每次增加一个、嵌套且并集为 δ。由此 $q_{\max}+1=W=\Theta(m^3)$。§3.8 对每一个这样的系统要求 $q_{\max}+1\ge(3/4)1.8^{\lfloor\sqrt{m/8}\rfloor}$，两式对充分大的 m 矛盾。§5 的最后一步直接引用了这个全称定理。[Voda，§3.1](https://arxiv.org/html/2612.04069v1#S3.SS1) · [§3.8](https://arxiv.org/html/2612.04069v1#S3.SS8)
 
 ## 两个图函数的模数分界
 
@@ -47,13 +47,7 @@ Voda 的 §3.1 允许枚举函数同时依赖见证 δ 和步号 q。给所有�
 ## 旧结果重合到哪里
 
 * **总函数与普通单调下界。** Berg 与 Ulfberg 的定义 8 已逐字给出这个 BMS 团划分语言，其定理 9 记录 $2^{\Omega(\sqrt m)}$ 的普通单调下界并归功于 Haken。原始 Haken–Cook 承诺问题的输入对与这里要处理的全部图有区别。[Berg 与 Ulfberg，定义 8、定理 9](https://www.cs.toronto.edu/~toni/Courses/Complexity/handouts/monotone.pdf)
-* **有限否定。** Kardeş 的定理 3.2 已对显式构造的 NP 完全族给出 $\log N-2\log\log N-(2+\varepsilon)\log\log\log N$ 的下界，备注 2.2 给出了原笔记用到的不对称门。针对指定 BMS 函数，允许任意 $t$ 位总边数编码与 $r$ 个内部 NOT 共存，前稿给出的 $r+t\ge\log N-2\log\log N-2\log\log\log N-O_D(1)$（规模 $N^D$）以及 $r+t\ge\log N-\log\log N-O_K(1)$（深度 $K\log N$）未查到相同陈述。其中需要独立写明的是地址编码、实际物理边出现次数的预算和同一编码状态的重量填充。它们的完整证明见原笔记。Andrades 文末宣布过另一项针对 HALF-CLIQUE 的更强结果，该版本将证明留待后文。[Kardeş，§2–4](https://arxiv.org/html/2612.00464v1) · [Andrades，AI declaration](https://arxiv.org/html/2611.41792v1)
-* **近最稀正例算法和固定度数困难性。** 原笔记以 $h=|E|-W$ 为参数给出 $2^{O(h/m)}\mathrm{poly}(N)$ 时间。Abu-Khzam 已在 Cluster Editing 中使用“每点编辑数小于最小团大小一半”的恢复条件。特殊容量和总超额 $h/m$ 的组合未查到直接重合。固定带标签度数的 3-COLORING 归约还可利用 Dailey 的四正则困难源简化。还有一个可以直接从原构造读出的紧致性结论。对任意 $n$ 点 3-COLORING 实例使用原笔记的换边归约，其输出满足 $h=6mn-3n^2+\binom n2$。取 $m\ge2n+6$ 且为 $n$ 的多项式，则 $h/m=\Theta(n)$ 且 $N=\mathrm{poly}(n)$。因此若指数时间假设 ETH 成立，甚至在每个规模上固定全部顶点度数，也不存在 $2^{o(h/m)}\mathrm{poly}(N)$ 的算法。上下界在指数的常数因子以内吻合。此推论使用一般图三染色；平面三染色不能充当这条线性指数下界的来源。适合作独立算法问题或附录。[ETH 与三染色，定理 3.2](https://cs.bme.hu/~dmarx/papers/survey-eth-beatcs.pdf)[Abu-Khzam](https://doi.org/10.1016/j.jda.2017.07.003) · [Dailey](https://doi.org/10.1016/0012-365X(80)90236-8)
+* **有限否定。** Kardeş 的定理 3.2 已对显式构造的 NP 完全族给出 $\log N-2\log\log N-(2+\varepsilon)\log\log\log N$ 的下界，备注 2.2 给出了原笔记用到的不对称门。针对指定 BMS 函数，允许任意 $t$ 位总边数编码与 $r$ 个内部 NOT 共存，前稿给出的 $r+t\ge\log N-2\log\log N-2\log\log\log N-O_D(1)$（规模 $N^D$）以及 $r+t\ge\log N-\log\log N-O_K(1)$（深度 $K\log N$）未查到相同陈述。证明使用地址编码，限制实际边变量的出现次数，并在保持编码状态相同的条件下填充重量。它们的完整证明见原笔记。Andrades 文末宣布过另一项针对 HALF-CLIQUE 的更强结果，该版本将证明留待后文。[Kardeş，§2–4](https://arxiv.org/html/2612.00464v1) · [Andrades，AI declaration](https://arxiv.org/html/2611.41792v1)
+* **近最稀正例算法和固定度数困难性。** 原笔记以 $h=|E|-W$ 为参数给出 $2^{O(h/m)}\mathrm{poly}(N)$ 时间。Abu-Khzam 已在 Cluster Editing 中使用“每点编辑数小于最小团大小一半”的恢复条件。特殊容量和总超额 $h/m$ 的组合未查到直接重合。固定带标签度数的 3-COLORING 归约还可利用 Dailey 的四正则困难源简化。还有一个可以直接从原构造读出的紧致性结论。对任意 $n$ 点 3-COLORING 实例使用原笔记的换边归约，其输出满足 $h=6mn-3n^2+\binom n2$。取 $m\ge2n+6$ 且为 $n$ 的多项式，则 $h/m=\Theta(n)$ 且 $N=\mathrm{poly}(n)$。因此若指数时间假设 ETH 成立，甚至在每个规模上固定全部顶点度数，也不存在 $2^{o(h/m)}\mathrm{poly}(N)$ 的算法。上下界在指数的常数因子以内吻合。此推论使用一般图三染色；平面三染色不能充当这条线性指数下界的来源。[ETH 与三染色，定理 3.2](https://cs.bme.hu/~dmarx/papers/survey-eth-beatcs.pdf) · [Abu-Khzam](https://doi.org/10.1016/j.jda.2017.07.003) · [Dailey](https://doi.org/10.1016/0012-365X(80)90236-8)
 
 本轮重跑了原 Hall 投影在 $m=4$ 时对全部 62 种下界侧模数的 1302 次精确团覆盖检查，以及对任意重量辅助位填充的小例 8192 次检查，全部通过。它们验证的是原构造；上面强化的指数依赖团–染色下界和所写的投影证明。
-
-## 公开与征询
-
-1. Voda §3.8 的两行反例可先反馈给作者公开邮箱 `pjvoda@gmail.com`。希望读者直接看到时，可在论文讨论页用自己的文字发；alphaXiv 的评论规范要求本人撰写。12 月 3 日可见讨论页未显示评论，Hacker News 未检出对应帖子。X 镜像分别遇到网络错误和验证码，Bluesky 的网页搜索要求登录。未能确认是否已有第三方公开同一反例。[原稿](https://arxiv.org/abs/2612.04069) · [论文讨论页](https://www.alphaxiv.org/abs/2612.04069#discussion) · [评论规范](https://www.alphaxiv.org/commentguidelines)
-2. 独立稿可以题为 *Monotone Circuits with Modular Edge-Count Information*。以普通 CLIQUE 的分界开篇，再给出 BMS 两端重量和同型下界；BMS 的有限 NOT 权衡可另节处理。查重询问可先找 Bruno Andrades、Susanna F. de Rezende 或 Marc Vinyals，明确询问总边数取模的精确分界是否已有引文。
-3. 作者审定的英文短稿优先考虑 arXiv `cs.CC`，如实说明 AI 在证明与文献核对中的贡献。正式短稿可考虑 *Information Processing Letters*，通常以排印后九页为限。若目标是尽快公开以 AI 为主完成的版本，alphaXiv 的 AI Track 接受这类预印本。以上是选址建议，本次没有对外发送材料。[arXiv 作者政策](https://info.arxiv.org/help/policies/author_responsibilities.html) · [IPL 简介](https://shop.elsevier.com/journals/information-processing-letters/0020-0190) · [alphaXiv AI Track](https://www.alphaxiv.org/docs/submission-policy)
