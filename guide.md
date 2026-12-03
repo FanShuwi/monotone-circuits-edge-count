@@ -39,7 +39,7 @@ $$
 
 Here $N$ is the total number of possible edges, $W$ is the minimum edge count of a yes-instance, and $H$ is the maximum edge count of a no-instance.
 
-For our fourteen-vertex example, start with all $N=91$ possible edges and delete the ten edges among five chosen vertices. These five vertices are now independent. Any partition into four groups must place at least two of them together, so no valid witness exists. We have constructed a no-instance with 81 edges. Showing that every graph on fourteen vertices with at least 82 edges admits the required partition takes a separate argument. The extremal lemma in the [full proof](bms_prior_art_audit.md) establishes the general formula for $H$.
+For our fourteen-vertex example, start with all $N=91$ possible edges and delete the ten edges among five chosen vertices. These five vertices are now independent. Any partition into four groups must place at least two of them together, so no valid witness exists. We have constructed a no-instance with 81 edges. Showing that every graph on fourteen vertices with at least 82 edges admits the required partition takes a separate argument. The [proof of the extremal bound](bms_prior_art_audit.en.md#extremal-weights) establishes the general formula for $H$.
 
 By adding edges to a sparsest yes-instance or deleting edges from a densest no-instance, we obtain both kinds of instances at every weight in $[W,H]$. This mixed interval contains
 
@@ -73,7 +73,7 @@ To see how these constraints lead to a lower bound, consider the promise problem
 
 The padding construction extends the clique partition into a BMS witness. In the independent-set case, it extends the independent set to $m+1$ vertices, ruling out a BMS partition for exactly the same reason that five independent vertices ruled out four groups in our fourteen-vertex example. The construction also leaves enough unused pairs to embed this padded graph in a no-instance with exactly $H-e$ edges.
 
-The fixed branch must therefore distinguish the two padded families. Taking its dual after the padding (exchanging AND and OR and swapping constants) gives a monotone circuit for the original clique-versus-colouring problem. For the parameters in the [full proof (in Chinese)](bms_prior_art_audit.md), the monotone lower bound of [de Rezende and Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36) rules out a small circuit for that problem.
+The fixed branch must therefore distinguish the two padded families. Taking its dual after the padding (exchanging AND and OR and swapping constants) gives a monotone circuit for the original clique-versus-colouring problem. For the [parameters used in the reduction](bms_prior_art_audit.en.md#modular-lower-bound), the monotone lower bound of [de Rezende and Vinyals](https://doi.org/10.4230/LIPIcs.CCC.2025.36) rules out a small circuit for that problem.
 
 For every $1\le Q<L$, the resulting circuit size lower bound is
 
