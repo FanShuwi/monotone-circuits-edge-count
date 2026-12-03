@@ -1,123 +1,149 @@
-# 从十四个点说起：见证枚举、P≠NP 与受限电路
+# Fourteen vertices, nineteen edges, and a witness
 
-## 一、我们究竟要解决什么问题？
+## 1. Start with fourteen points
 
-什么是图？简单来说，就是一些点，以及连接这些点的边。这里不考虑边的方向，也不允许一个点与自己相连。
+Suppose we have 14 points. Some pairs of points are connected by edges. We do not give the edges directions, and we do not connect a point to itself. This is what mathematicians call a graph.
 
-我们研究的问题叫作破蚊帐问题（BMS）。给定一个整数 $m$，图中有 $v=m^2-2$ 个点。我们问：能不能把全部点分成 $m-1$ 个大小为 $m$ 的组，以及一个大小为 $m-2$ 的组，使得每组内部任意两点之间都有边？
+We want to divide these points into four groups, of sizes 4, 4, 4, and 2. Inside each group, every pair of points must be connected. Edges between different groups do not matter.
 
-组与组之间有没有边？无所谓。
+How many edges do we need inside a group of four?
 
-取 $m=4$，那么共有 $4\times4-2=14$ 个点，需要将它们分成大小分别为 4、4、4、2 的四组。
+Each point must be connected to the other three. This gives 4 × 3 = 12 connections, but we have counted every edge twice. Dividing by two gives six edges.
 
-一个四点组内部需要多少条边？每个点连接另外三个点，但每条边被数了两次，所以是
+The group of two needs just one edge. Altogether, we need
 
-$$4\times3\div2=6.$$
+$$
+6+6+6+1=19
+$$
 
-两点组只需要一条边。因此总共需要
+edges.
 
-$$6+6+6+1=19$$
+Of course, having any 19 edges is not enough. They must form the required groups, and every listed edge must actually be present in the graph.
 
-条边。
+Such a list of exactly the required edges is called a *minimal yes-witness*. It gives us enough information to verify that the answer is yes.
 
-如果有人标出这四组点，我们照着清单，检查四组确实把 14 个点各用了恰好一次，再检查组内所需的 19 条边在图里全都存在，便能确认答案为“是”。这种恰好列出必要边、不包含多余边的清单，称为一个极小见证。
+The general problem, called the *broken mosquito screen problem* (BMS), uses an integer $m$ in place of 4. We will take $m\ge 4$. There are $m^2-2$ vertices, and we want $m-1$ groups of size $m$ and one group of size $m-2$.
 
-## 二、列出见证需要多少步骤？
+Writing $\binom{n}{2}=n(n-1)/2$ for the number of pairs among $n$ points, a minimal witness contains exactly
 
-Voda 的预印本 arXiv:2612.04069 在 §3.1 定义了见证枚举系统，并在 §3.8 断言，每一种这样的系统，其步数都至少是 $(3/4)1.8^{\lfloor\sqrt{m/8}\rfloor}$。当 $m$ 足够大，这个数会超过 $m$ 的任何固定次幂。
+$$
+W=(m-1)\binom{m}{2}+\binom{m-2}{2}
+$$
 
-但我们可以采用一种很简单的办法。
+edges.
 
-像给文件柜里的文件编目录一样，先将图上所有可能的边按固定顺序编号。现在，假设有人已经给了我们一个具体的极小见证 $\delta$。
+## 2. How many indices does a witness need?
 
-怎样逐步列出它？
+In Voda's preprint [arXiv:2612.04069](https://arxiv.org/abs/2612.04069), Section 3.1 gives an abstract definition of a witness enumeration system.
 
-先拿四条玩具边 $a,b,c,d$ 做示范。这四条边并不构成真正的 BMS 见证，只是用来说明枚举方法。
+Section 3.8 says every such system must have at least $(3/4)1.8^{\lfloor\sqrt{m/8}\rfloor}$ different index values when $m\ge 8$. The quantity being counted is $q_{\max}+1$, the number of labels available to the system.
 
-| 步骤 | 实际列出的边集合 |
+Consider the following simple construction.
+
+First, number all possible edges in some fixed order. Given a particular minimal witness, arrange its edges according to that order.
+
+For illustration, suppose our list contains four edges called $a,b,c,d$, in that order. We can return the following sets:
+
+| Index | Set returned |
 |---|---|
-| 1 | $a$ |
-| 2 | $a,b$ |
-| 3 | $a,b,c$ |
-| 4 | $a,b,c,d$ |
+| 0 | $\{a\}$ |
+| 1 | $\{a,b\}$ |
+| 2 | $\{a,b,c\}$ |
+| 3 | $\{a,b,c,d\}$ |
 
-每次多取一条边，四次就列完了。这种取前缀的办法仍然符合 §3.1 的定义。
+This is only a toy example, not an actual BMS witness.
 
-回到十四个点的例子，我们只需要19个索引值。一般而言，需要的索引值个数为
+Notice that the first set contains one edge, the last contains the entire list, and every set extends the preceding set by one edge.
 
-$$W=(m-1)\binom m2+\binom{m-2}2,$$
+The same construction works for the 19-edge witness from our fourteen-point example. It also works for every value of $m$: simply return the first edge, the first two edges, and so on, until the whole witness has been returned.
 
-其中 $\binom n2=n(n-1)/2$。如果从0开始编号，最后一个索引就是 $W-1$。
+This construction satisfies the definition in Section 3.1. It uses exactly $W$ indices, numbered from 0 to $W-1$.
 
-这个数量只按 $m$ 的三次方量级增长，而不是指数增长。重要的是，同一套构造适用于所有 $m$，并非仅在十四个点的例子中有效。
+The formula for $W$ grows cubically in $m$. For sufficiently large $m$, the lower bound in Section 3.8 exceeds every fixed power of $m$, including $m^3$. So eventually the theorem demands more labels than this valid system uses.
 
-不过，我们做了什么，又没有做什么？我们只是逐步列出一份**已经给定的见证清单**，并没有从任意一张图中找到这份清单。
+Where did the list come from? Section 3.1 gives the enumeration procedure the witness itself as an argument. Finding a suitable list when all we have is the graph is a separate computational problem.
 
-P 指那些能在多项式时间内求解的“是或否”问题。NP 指那些“是”答案有短证书、而且证书能在多项式时间内核对的问题。这里的“多项式时间”是说，输入长度为 $n$ 时，最多花 $O(n^d)$ 步，其中 $d$ 是个固定常数。上面的分组就是一份证书。
+In complexity theory, an efficient algorithm normally means one whose running time is bounded by a polynomial in the input length. P consists of decision problems that can be solved this efficiently. NP consists of decision problems whose yes answers have short certificates that can be verified efficiently.
 
-上述反例推翻了预印本的中间断言，使它不能承载文中的 P≠NP 推论。P 与 NP 是否相等，仍是一个未解决的问题。
+The counterexample invalidates the intermediate claim used in the preprint's argument for P ≠ NP. It does not settle whether P equals NP.
 
-## 三、如果限制计算时能使用的操作呢？
+## 3. Changing the rules of computation
 
-电路可以用一些简单的逻辑运算来计算答案：
+A Boolean circuit computes with zeros and ones. Here is how its gates work.
 
-- AND：条件都满足才输出1。
-- OR：至少一个条件满足就输出1。
-- NOT：将0变成1，将1变成0。
+- An AND gate returns 1 when both inputs are 1.
+- An OR gate returns 1 when at least one input is 1.
+- A NOT gate changes 0 to 1 and 1 to 0.
 
-笔记原先研究的一种限制是，整个电路至多使用 $r$ 个 NOT。普通电路没有这项预算。
+Each possible edge of our graph has an input bit indicating whether it is present.
 
-下面讨论的是另一套独立的规则：只许对图的边使用单调运算，即添加边不会使一个固定分支的输出从1变成0。不过，我们额外白送电路一个读数：边的总数除以正整数 $Q$ 的完整余数。
+Ordinary circuits have no special budget on NOT gates. A separately studied model allows at most $r$ NOT gates.
 
-电路可以任意解码这个余数，并为每个具体余数选择相应的单调分支。
+The remainder model studied here uses different rules. Within each fixed branch, only AND and OR operate on the edge bits. Such a branch is *monotone*: adding edges cannot change its output from 1 to 0.
 
-注意，这不只是告诉电路能不能整除，也不是允许电路对任意中间计算结果取模。
+However, we also receive one piece of information for free: the complete remainder when the total number of edges is divided by a positive integer $Q$.
 
-## 四、余数为什么有用？
+We may use the remainder to select a branch. For instance, one branch might handle remainder 0 and another might handle remainder 1. Inside each branch, we still have only AND and OR.
 
-十四个点最多能有多少条边？
+## 4. Counting the possible edges
 
-$$N=14\times13\div2=91.$$
+Return to our fourteen points. The maximum possible number of edges is
 
-我们已经知道，少于19条边一定回答“否”。那么，回答“否”的图最多能有多少条边？
+$$
+N=14\times13/2=91.
+$$
 
-笔记中的精确结论是
+Fewer than 19 edges cannot give a yes answer.
 
-$$H=N-\binom{m+1}2.$$
+How many edges can a no-instance have? Start with all 91 edges and erase the ten edges between five chosen points:
 
-代入 $m=4$，得到
+$$
+91-5\times4/2=81.
+$$
 
-$$H=91-5\times4\div2=81.$$
+Those five points cannot occupy four groups without two sharing a group. But no two of them are connected. Therefore, this graph gives a no answer.
 
-所以，多于81条边一定回答“是”。而从19到81，每一种边数都既有回答“是”的图，也有回答“否”的图。
+In general, the maximum no-instance edge count is
 
-这个混合区间包含多少个整数？
+$$
+H=N-\binom{m+1}{2},
+\qquad N=\binom{m^2-2}{2}.
+$$
 
-$$L=81-19+1=63.$$
+That every graph with more edges must give a yes answer is an extremal result, not something established by our example alone.
 
-现在取 $Q=62$。19除以62余19，81除以62也余19。两个边数无法通过余数区分。
+Pick any edge count between $W$ and $H$. Starting from a yes-instance with $W$ edges, add edges until you reach that count. Its witness survives. Starting from a no-instance with $H$ edges, delete edges until you reach the same count. Deleting edges cannot create a witness. This gives graphs with opposite answers at every count in the interval. This mixed interval contains
 
-如果取 $Q=63$ 呢？19到81恰好是连续63个整数，它们的余数各不相同。
+$$
+L=H-W+1
+$$
 
-知道准确边数有什么用？假设图恰好有 $w$ 条边。要判断某条边不存在，只需检查除它以外的其他边是否已经达到 $w$ 条。这个检查本身是单调的，却实现了原本需要 NOT 才能表达的条件。
+integers. Here, $L=81-19+1=63$.
 
-混合区间之外，则可以直接用边总数的阈值处理。
+With $Q=62$, both 19 and 81 leave remainder 19.
 
-## 五、笔记得到了什么结论？
+With $Q=63$, all 63 consecutive counts from 19 through 81 have distinct remainders.
 
-一般地，令
+## 5. What the remainder changes
 
-$$N=\binom v2,\quad H=N-\binom{m+1}2,\quad L=H-W+1.$$
+The notes prove that when $Q<L$, the required circuit size is at least
 
-笔记对于上述独立余数模型给出了两侧的结论：
+$$
+2^{cm/\log m}
+$$
 
-- $Q<L$：即使白送余数，对充分大的 $m$，仍需要至少 $2^{c m/\log m}$ 个门，其中 $c>0$ 是一个固定常数。
-- $Q\ge L$：对于任意已经给出的、计算 BMS 的普通电路，可以用多项式额外开销在该模型中模拟它。
+for some constant $c>0$ and sufficiently large $m$.
 
-前面的算术帮助我们理解这个分界，但不是完整证明。尤其是困难的一侧，仅凭余数相撞并不能推出电路规模下界，还需要专门的电路下界证明。
+A collision between remainders does not by itself prove this lower bound. Our fourteen-point example merely illustrates the issue.
 
-余数足够大的一侧也只是相对于原电路规模的模拟结论，并不保证存在多项式规模的普通 BMS 电路。
+When $Q\ge L$, the remainder identifies the exact edge count $w$ within the mixed interval.
 
-因此，见证枚举的反例、受限电路的复杂性结论，以及尚未解决的 P≠NP 问题，是三件必须分开理解的事情。
+Suppose we want to test whether an edge $e$ is absent. Ask whether at least $w$ other edges are present. If $e$ were present, there would be only $w-1$ other edges. This gives a monotone test for absence.
 
-这份导读由另一个 ChatGPT 会话起草，算例和数学表述已经核对。[Voda 原文](https://arxiv.org/html/2612.04069v1) · [完整证明与查重报告](bms_prior_art_audit.md)
+Outside the mixed interval, ordinary threshold tests on the total edge count handle the answer.
+
+Using this idea, the remainder model can simulate any given ordinary BMS circuit with polynomial overhead.
+
+A large ordinary circuit may still give a large simulated circuit. Whether BMS has a polynomial-size ordinary circuit remains open, as does P versus NP.
+
+The [proofs and prior-work audit (in Chinese)](bms_prior_art_audit.md) also give the corresponding result for CLIQUE, the problem of finding whether a graph contains a set of a specified size with all pairs connected.
