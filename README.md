@@ -6,7 +6,7 @@ Research notes on the broken mosquito screen problem (BMS), monotone Boolean cir
 
 ## A counterexample to Theorem 3.8 of arXiv:2612.04069v1
 
-In §3.1, the enumeration is allowed to depend on the particular witness. Fix any order on all possible edges. For a minimal BMS witness $\delta$ with ordered edges $e_1,\ldots,e_W$, take its $q$-th partial witness to be $\{e_1,\ldots,e_{q+1}\}$ for $0\le q<W$. The first set has one edge, each step adds exactly one, and their union is $\delta$. This meets the stated definition with $q_{\max}+1=W$. Since $W=(m-1)\binom m2+\binom{m-2}2=\Theta(m^3)$, for sufficiently large $m$ it contradicts the lower bound $(3/4)1.8^{\lfloor\sqrt{m/8}\rfloor}$ in Theorem 3.8. The final argument of the preprint uses that theorem. [Voda, §§3.1 and 3.8](https://arxiv.org/html/2612.04069v1#S3.SS1)
+In §3.1, the enumeration is allowed to depend on the particular witness. Fix any order on all possible edges. For a minimal BMS witness $\delta$ with ordered edges $e_1,\ldots,e_W$, take its $q$-th partial witness to be $\lbrace e_1,\ldots,e_{q+1}\rbrace$ for $0\le q<W$. The first set has one edge, each step adds exactly one, and their union is $\delta$. This meets the stated definition with $q_{\max}+1=W$. Since $W=(m-1)\binom m2+\binom{m-2}2=\Theta(m^3)$, for sufficiently large $m$ it contradicts the lower bound $(3/4)1.8^{\lfloor\sqrt{m/8}\rfloor}$ in Theorem 3.8. The final argument of the preprint uses that theorem. [Voda, §§3.1 and 3.8](https://arxiv.org/html/2612.04069v1#S3.SS1)
 
 ## Research notes
 

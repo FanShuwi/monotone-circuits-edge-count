@@ -14,7 +14,7 @@ The proof transfers a first-NOT-gate elimination lemma and a monotone circuit lo
 
 ## 1. Turning the negation lower bound into a path problem
 
-Let $h:\{0,1\}^q\to\{0,1\}$ be a nonconstant monotone function. On pairwise disjoint input blocks, define
+Let $h:\lbrace 0,1\rbrace^q\to\lbrace 0,1\rbrace$ be a nonconstant monotone function. On pairwise disjoint input blocks, define
 
 $$
 T_0=h,\qquad T_{d+1}(X,Y,Z)=T_d(Y)\ \lor\ \bigl(T_d(X)\land h(Z)\bigr).
@@ -24,23 +24,23 @@ Write $L_{\le d}(f)$ for the minimum size of a circuit for $f$ that uses at most
 
 The proof is by induction. Suppose a circuit of size less than $L_{\le0}(h)$ computes $T_{d+1}$ with at most $d+1$ NOT gates. If it has no NOT gate, setting $X=\mathbf1,Y=\mathbf0$ gives a monotone circuit for $h$ smaller than $L_{\le0}(h)$. Otherwise, let $g$ be the input to the first NOT gate in topological order. Its monotone subcircuit is too small to compute $h$ under that restriction, so there is a $z$ for which $g(\mathbf1,\mathbf0,z)\ne h(z)$. If the two values are 1 and 0, respectively, set $X=\mathbf1,Z=z$. By monotonicity, $g$ is then identically 1, and $T_{d+1}$ reduces to $T_d(Y)$. If the values are 0 and 1, set $Y=\mathbf0,Z=z$. Now $g$ is identically 0, and $T_{d+1}$ reduces to $T_d(X)$. Either restriction eliminates a NOT gate, and the induction hypothesis gives the contradiction.
 
-View the depth-$j$ recursion as a binary tree. Each internal node and each leaf carries an independent input to $h$, for a total of $2^{j+1}-1$ copies. Then $T_j=1$ exactly when some root-to-leaf path satisfies two conditions: $h=1$ at every node where the path turns left, and $h=1$ at its leaf. A right turn requires no test at that node. Thus an accepting certificate consists of a $j$-bit path address and at most $j+1$ seed certificates.
+View the recursion of depth $j$ as a binary tree. Each internal node and each leaf carries an independent input to $h$, for a total of $2^{j+1}-1$ copies. Then $T_j=1$ exactly when some root-to-leaf path satisfies two conditions: $h=1$ at every node where the path turns left, and $h=1$ at its leaf. A right turn requires no test at that node. Thus an accepting certificate consists of a $j$-bit path address and at most $j+1$ seed certificates.
 
 ## 2. Reading an addressed input bit from a pair of vertices
 
-Suppose $h$ has an NP verifier of size $\operatorname{poly}(q)$. We first construct a graph whose vertices are arranged in groups. The goal is to select one vertex from each group so that every two selected vertices are compatible. The edge between a pair of candidates is labelled by a constant 0 or 1, or by a single source input bit. Split the path address into a global prefix $B$ of $b$ bits and a suffix $A$ of $a=j-b$ bits.
+Suppose $h$ has an NP verifier of size $\mathrm{poly}(q)$. We first construct a graph whose vertices are arranged in groups. The goal is to select one vertex from each group so that every two selected vertices are compatible. The edge between a pair of candidates is labelled by a constant 0 or 1, or by a single source input bit. Split the path address into a global prefix $B$ of $b$ bits and a suffix $A$ of $a=j-b$ bits.
 
-**Choosing the address.** One global group offers all $2^b$ choices of $B$. Number the levels $\ell=0,\ldots,j$, with the root at 0 and the leaf at $j$. For each level and each coordinate $u\in[q]$, create a group with options $(A',z_u)$, where $z_u\in\{0,1\}$ and $A'$ is a possible prefix of $A$ of length
+**Choosing the address.** One global group offers all $2^b$ choices of $B$. Number the levels $\ell=0,\ldots,j$, with the root at 0 and the leaf at $j$. For each level and each coordinate $u\in[q]$, create a group with options $(A',z_u)$, where $z_u\in\lbrace 0,1\rbrace$ and $A'$ is a possible prefix of $A$ of length
 
 $$
-d_\ell=\max\{0,\min(\ell+1,j)-b\}.
+d_\ell=\max\lbrace 0,\min(\ell+1,j)-b\rbrace.
 $$
 
 Options from two such groups are compatible only if one address label is a prefix of the other. Labels of equal length must agree. The labels at the leaf level have length $a$, so a compatible choice determines a unique $A$.
 
-**Reading the input.** The global option $B$ and the option $(A',z_u)$ in group $(\ell,u)$ together specify all the address bits needed to identify the current tree node and the turn at that level. If this is the leaf or the path turns left here, and $z_u=1$, label the edge between the two options by $x_{\mathrm{node},u}$, the $u$th source input bit of the corresponding node. In all other cases, label the edge by 1. At each level that requires a test, the selected vector therefore satisfies $z^\ell\le x_{\mathrm{node}}$. The endpoints themselves specify the column, level and address. Assigning the edge label requires neither a computation gate nor a complemented input variable.
+**Reading the input.** The global option $B$ and the option $(A',z_u)$ in group $(\ell,u)$ together specify all the address bits needed to identify the current tree node and the turn at that level. If this is the leaf or the path turns left here, and $z_u=1$, label the edge between the two options by $x_{\mathrm{node},u}$, the source input bit at coordinate $u$ of the corresponding node. In all other cases, label the edge by 1. At each level that requires a test, the selected vector therefore satisfies $z^\ell\le x_{\mathrm{node}}$. The endpoints themselves specify the column, level and address. Assigning the edge label requires neither a computation gate nor a complemented input variable.
 
-**Verifying the seed.** At each level, add a fixed 3-CNF encoding of the verifier for $h(z^\ell)=1$, with variables for the NP certificate and the gate values. Give each clause a small group of its own whose options are the literals that could make the clause true. Choices from different clauses are incompatible if they are complementary literals. A chosen literal involving $z_u$ must also agree with the selected bit in group $(\ell,u)$. A consistent choice exists exactly when there is an accepting certificate at that level. The standard gate-by-gate truth-table encoding of a circuit as a 3-CNF has size $\operatorname{poly}(q)$ here. None of the options in the verifier groups needs to store a tree address. At a level where no test is required, choose $z^\ell=\mathbf1$, which has a certificate because $h$ is monotone and nonconstant. At a level where a test is required, use
+**Verifying the seed.** At each level, add a fixed 3-CNF encoding of the verifier for $h(z^\ell)=1$, with variables for the NP certificate and the gate values. Give each clause a small group of its own whose options are the literals that could make the clause true. Choices from different clauses are incompatible if they are complementary literals. A chosen literal involving $z_u$ must also agree with the selected bit in group $(\ell,u)$. A consistent choice exists exactly when there is an accepting certificate at that level. The standard gate-by-gate truth-table encoding of a circuit as a 3-CNF has size $\mathrm{poly}(q)$ here. None of the options in the verifier groups needs to store a tree address. At a level where no test is required, choose $z^\ell=\mathbf1$, which has a certificate because $h$ is monotone and nonconstant. At a level where a test is required, use
 
 $$
 h(x)=1\quad\Longleftrightarrow\quad \exists z\le x\ \ h(z)=1.
@@ -51,14 +51,14 @@ It follows that a clique meeting every group in one vertex exists exactly when $
 **Size.** Let $D_0$ be the number of groups and $p$ the total number of candidate vertices. Since $\sum_{\ell=0}^j2^{d_\ell}=O(j+1+2^a)$, we have
 
 $$
-D_0=O((j+1)\operatorname{poly}(q)),\qquad
-p=O\bigl(2^b+q2^a+(j+1)\operatorname{poly}(q)\bigr).
+D_0=O((j+1)\mathrm{poly}(q)),\qquad
+p=O\bigl(2^b+q2^a+(j+1)\mathrm{poly}(q)\bigr).
 $$
 
 When $j\ge\log q$, take $a$ to be an integer nearest to $(j-\log q)/2$. Then
 
 $$
-p=O\bigl(\sqrt{q2^j}+(j+1)\operatorname{poly}(q)\bigr).
+p=O\bigl(\sqrt{q2^j}+(j+1)\mathrm{poly}(q)\bigr).
 $$
 
 The square root in the candidate count comes from two choices: we store the global prefix only once, and the early levels store only the suffix bits they have already used.
@@ -83,9 +83,9 @@ $$
 L_{\le0}(h_q)\ge 2^{\Omega(\sqrt q/\log q)}.
 $$
 
-A certificate is a polynomial over a finite field. The number of distinct values required by the definition and the corresponding input bits can be checked in $\operatorname{poly}(q)$ time. The monotone lower bound above is due to Cavalar, Kumar and Rossman. For each fixed $D$, take $q$ to be a prime near a constant multiple of $(\log N)^2(\log\log N)^2$. By choosing the constant as a function of $D$, we can make the lower bound exceed $N^D$. [Cavalar, Kumar and Rossman, Theorem 2.19](https://eccc.weizmann.ac.il/report/2020/181/revision/2/download/#page=12) · [Kardeş, parameters in §3](https://arxiv.org/html/2612.00464v1#S3)
+A certificate is a polynomial over a finite field. The number of distinct values required by the definition and the corresponding input bits can be checked in $\mathrm{poly}(q)$ time. The monotone lower bound above is due to Cavalar, Kumar and Rossman. For each fixed $D$, take $q$ to be a prime near a constant multiple of $(\log N)^2(\log\log N)^2$. By choosing the constant as a function of $D$, we can make the lower bound exceed $N^D$. [Cavalar, Kumar and Rossman, Theorem 2.19](https://eccc.weizmann.ac.il/report/2020/181/revision/2/download/#page=12) · [Kardeş, parameters in §3](https://arxiv.org/html/2612.00464v1#S3)
 
-Choose the largest $j$ for which $q2^j\le c N$, where $c>0$ is a sufficiently small absolute constant. Then $(j+1)\operatorname{poly}(q)=\operatorname{polylog}(N)=o(m)$ and $\sqrt{q2^j}\le \sqrt{cN}=O(\sqrt c\,m^2)$. All capacity conditions in §3 hold. Since we have a monotone projection, substituting constants and source input bits into a BMS circuit gives a circuit for $T_j$ without increasing its size or its number of NOT gates. The lower bound in §1 therefore rules out circuits of size at most $N^D$ using at most $j$ NOT gates. Finally,
+Choose the largest $j$ for which $q2^j\le c N$, where $c>0$ is a sufficiently small absolute constant. Then $(j+1)\mathrm{poly}(q)=\mathrm{polylog}(N)=o(m)$ and $\sqrt{q2^j}\le \sqrt{cN}=O(\sqrt{c}\cdot m^2)$. All capacity conditions in §3 hold. Since we have a monotone projection, substituting constants and source input bits into a BMS circuit gives a circuit for $T_j$ without increasing its size or its number of NOT gates. The lower bound in §1 therefore rules out circuits of size at most $N^D$ using at most $j$ NOT gates. Finally,
 
 $$
 j=\log N-\log q-O(1)

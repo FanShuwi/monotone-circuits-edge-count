@@ -7,36 +7,59 @@ Let $v=m^2-2$ and $N=\binom v2$. We have $\mathrm{BMS}_m(G)=1$ if and only if th
 ## 1. Three results
 
 1. For every fixed $D>0$ and all sufficiently large $m$, every correct circuit of size at most $N^D$ satisfies
-   $$r+t\ge \log N-2\log\log N-2\log\log\log N-O_D(1).$$
+
+   $$
+   r+t\ge \log N-2\log\log N-2\log\log\log N-O_D(1).
+   $$
+
 2. For every fixed $K>0$ and all sufficiently large $m$, every circuit that correctly computes $\mathrm{BMS}_m$ and has depth at most $K\log N$ satisfies the stronger necessary condition
-   $$r+t\ge \log N-\log\log N-O_K(1).$$
+
+   $$
+   r+t\ge \log N-\log\log N-O_K(1).
+   $$
+
 3. Let $r=0$, $W=(m-1)\binom m2+\binom{m-2}2$, and $H=N-\binom{m+1}2$. If the circuit receives the full residue of the edge count modulo $Q$ for free, with arbitrary decoding, then its size is at least $2^{\Omega(N^{1/8})}$ for every $1\le Q\le H-W$. Starting at the next integer, $Q=H-W+1$, the model can simulate any given general Boolean circuit for BMS with polynomial overhead.
 
 The first two bounds allow ordinary NOT gates and an arbitrary encoding of the edge count simultaneously. In the third result the circuit is monotone in the edge bits once the advice is fixed, and the boundary in the modulus is exact. Whether BMS has polynomial-size general Boolean circuits remains open.
 
 ## 2. A projection with an adjustable edge count
 
-Let $h$ be a nonconstant monotone function of $q$ bits with an NP verifier of size $\operatorname{poly}(q)$. Put $T_0=h$ and, on disjoint inputs, define
-$$T_{j+1}(X,Y,Z)=T_j(Y)\lor(T_j(X)\land h(Z)).$$
+Let $h$ be a nonconstant monotone function of $q$ bits with an NP verifier of size $\mathrm{poly}(q)$. Put $T_0=h$ and, on disjoint inputs, define
+
+$$
+T_{j+1}(X,Y,Z)=T_j(Y)\lor(T_j(X)\land h(Z)).
+$$
+
 Each internal node and each leaf carries a copy of $h$. An accepting certificate selects a path described by $j$ bits. It requires acceptance by $h$ at each node where the path turns left and at the leaf. Kardeş's argument for eliminating the first NOT gives $L_{\le j}(T_j)\ge L_{\le0}(h)$. The same induction preserves the depth bound. Let $g$ be the input to the first NOT gate and set $X=\mathbf1,Y=\mathbf0$ in $g$. If the available size or depth for the monotone computation is below the corresponding bound for $h$, then $g(\mathbf1,\mathbf0,z)$ and $h(z)$ must differ for some $z$. If their values are 1 and 0, respectively, fixing $X=\mathbf1,Z=z$ makes $g$ identically 1 and leaves $T_j(Y)$. If their values are 0 and 1, fixing $Y=\mathbf0,Z=z$ makes $g$ identically 0 and leaves $T_j(X)$. Neither restriction increases size or depth. [Kardeş, Lemma 2.1 and Remark 2.2](https://arxiv.org/html/2612.00464v1#S2)
 
 We split the address separately at each level to control both the number of vertices and **the number of occurrences of variable edges**. At level $\ell=0,\ldots,j$, the construction needs an address of length $d=\min(\ell+1,j)$. Make one group with $2^b$ choices of prefix. For each coordinate $i\in[q]$, make a group whose options specify a suffix of length $d-b$ and one bit $z_i$. Round $(d+\log q)/2$ to the nearest integer and clip the result to $[0,d]$ to obtain $b$. Options from different groups must agree at every address position they both specify. The groups at the last level jointly determine the full address.
 
-The prefix group and the $i$th suffix group at the same level specify disjoint address positions. If the chosen path calls for a check at that level and $z_i=1$, the edge between the two options is the $i$th source input bit at the addressed node. In every other case it is the constant 1. Add fixed local constraints at each level to verify $h(z)=1$. Encode the verifier and its certificate in 3-CNF and choose one true literal per clause. Pairwise compatibility constraints forbid opposite literals and enforce agreement with the chosen $z_i$. At a level requiring no check, take $z=\mathbf1$. At a level requiring a check, use $h(x)=1\iff\exists z\le x,\ h(z)=1$.
+The prefix group and suffix group $i$ at the same level specify disjoint address positions. If the chosen path calls for a check at that level and $z_i=1$, the edge between the two options is the source input bit at coordinate $i$ at the addressed node. In every other case it is the constant 1. Add fixed local constraints at each level to verify $h(z)=1$. Encode the verifier and its certificate in 3-CNF and choose one true literal per clause. Pairwise compatibility constraints forbid opposite literals and enforce agreement with the chosen $z_i$. At a level requiring no check, take $z=\mathbf1$. At a level requiring a check, use $h(x)=1\iff\exists z\le x,\ h(z)=1$.
 
 Write $D_0$ for the number of groups, $p$ for the number of options, and $M$ for the number of variable edges. Several edges may carry the same source bit. At a level with address length $d$ there are at most $q2^d$ variable edges, and the address groups have $O(q+\sqrt{q2^d})$ options in total. Summing over levels gives
-$$D_0=(j+1)\operatorname{poly}(q),\qquad p=O(\sqrt{q2^j}+(j+1)\operatorname{poly}(q)),\qquad M=O(q2^j).$$
+
+$$
+D_0=(j+1)\mathrm{poly}(q),\qquad p=O(\sqrt{q2^j}+(j+1)\mathrm{poly}(q)),\qquad M=O(q2^j).
+$$
 
 Embed this problem of choosing one option per group into BMS. An isolated $K_{m-2}$ fixes the short block. Among the remaining vertices, place $m-1$ pairwise nonadjacent anchors so that each full block contains exactly one. Reserve $D_0$ slots in the main row. For group $i$, with $p_i$ candidates, give it private rows with a total of $p_i-1$ reserved slots. The only anchors adjacent to a candidate are those of the main row and its group's private rows. Join every pair of options in the same group. Join options in different groups according to the required constraints. Fill every unreserved slot with a dedicated filler vertex. A filler can join only its own anchor and is adjacent to all the vertices it needs in that row. At least one candidate from each group must enter the main row, and the number of slots forces exactly one. The main row thus checks all the constraints. The remaining candidates in each group can fill its private rows. At most $D_0+p/(m-1)$ private rows are needed. By the block capacities, the total number of vertices is exactly $m^2-2$.
 
-For $q=\operatorname{polylog} N$ and $j=O(\log N)$, choose a sufficiently small absolute constant $c$. When $q2^j\le cN$, we can leave a fixed positive fraction of the full rows with only an anchor and $m-1$ dedicated fillers apiece. Between any two such rows, the edges joining their fillers can be switched on and off independently. Each filler remains locked to its own anchor. This gives $P=\Theta(N)$ edges that can be changed independently without affecting the answer. Set them initially to zero. Let $A$ be the number of other edges fixed to 1, and let $s(x)\in[0,M]$ be the number of variable edges present on source input $x$. Here $s(x)$ counts occurrences as actual edges.
+For $q=\mathrm{polylog} N$ and $j=O(\log N)$, choose a sufficiently small absolute constant $c$. When $q2^j\le cN$, we can leave a fixed positive fraction of the full rows with only an anchor and $m-1$ dedicated fillers apiece. Between any two such rows, the edges joining their fillers can be switched on and off independently. Each filler remains locked to its own anchor. This gives $P=\Theta(N)$ edges that can be changed independently without affecting the answer. Set them initially to zero. Let $A$ be the number of other edges fixed to 1, and let $s(x)\in[0,M]$ be the number of variable edges present on source input $x$. Here $s(x)$ counts occurrences as actual edges.
 
 ## 3. Fixing an arbitrary encoding of the edge count to a single state
 
 If $P+1>2^t M$, we can choose
-$$w_0<w_1<\cdots<w_M$$
+
+$$
+w_0<w_1<\cdots<w_M
+$$
+
 among $A,A+1,\ldots,A+P$ such that all $a(w_i)$ are equal. First turn on $w_0-A$ free edges. For each $i\ge1$, set another $w_i-w_{i-1}-1$ free edges equal to the threshold $[s(x)\ge i]$. This requires only monotone gates. In total we use $w_M-A-M\le P$ free edges. When $s(x)=k$, the final edge count is exactly
-$$A+k+(w_0-A)+\sum_{i=1}^k(w_i-w_{i-1}-1)=w_k.$$
+
+$$
+A+k+(w_0-A)+\sum_{i=1}^k(w_i-w_{i-1}-1)=w_k.
+$$
+
 The encoding is therefore constant across all inputs, and the BMS answer remains $T_j(x)$. Sorting the list of $M$ variable edge bits, including repeated source bits, produces all the thresholds in parallel. A Boolean comparator uses AND and OR. The AKS sorting network has size $O(M\log M)$ and depth $O(\log M)$. The construction need only specify which threshold output feeds each edge, since fan-out is free. [Ajtai–Komlós–Szemerédi](https://doi.org/10.1145/800061.808726)
 
 Take $j=r$. If $2^{r+t}q\le c' N$, this construction turns a candidate BMS circuit into a circuit for $T_r$ with at most $r$ NOT gates, adding only $N^{O(1)}$ to the size and $O(\log N)$ to the depth. The Harnik–Raz seed has monotone circuit size at least $2^{\Omega(\sqrt q/\log q)}$. Choose a suitable prime $q\asymp_D(\log N)^2(\log\log N)^2$ with a sufficiently large constant factor. The lower bound then exceeds the size available to the composed circuit, giving result 1. [Cavalar–Kumar–Rossman, Theorem 2.19](https://eccc.weizmann.ac.il/report/2020/181/revision/2/download/#page=12)
@@ -46,11 +69,15 @@ For result 2, take the explicit monotone NP seed of Pitassi and Robere, whose mo
 ## 4. The exact boundary when the full residue is known
 
 Write
-$$W=(m-1)\binom m2+\binom{m-2}2,\qquad H=N-\binom{m+1}{2},\qquad L=H-W+1.$$
+
+$$
+W=(m-1)\binom m2+\binom{m-2}2,\qquad H=N-\binom{m+1}{2},\qquad L=H-W+1.
+$$
+
 The circuit uses only fan-in-two AND and OR gates and may read any decoding of $|E(G)|\bmod Q$ for free, even a separate indicator for each residue. For all sufficiently large $m$ we obtain the following adjacent bounds.
 
 * If $1\le Q<L$, every correct circuit requires $2^{\Omega(N^{1/8})}$ gates.
-* If $Q\ge L$, any general Boolean circuit for BMS of size $s$ can be converted to a circuit in this model of size $O(s)+\operatorname{poly}(N)$.
+* If $Q\ge L$, any general Boolean circuit for BMS of size $s$ can be converted to a circuit in this model of size $O(s)+\mathrm{poly}(N)$.
 
 The boundary marks where the exponential lower bound gives way to a simulation of general circuits. Whether the second statement gives polynomial-size BMS circuits depends on whether such general circuits exist.
 
@@ -73,7 +100,7 @@ Construct two graph-valued functions that are monotone in $x$.
 * **Low-edge-count graph.** Each row's anchor and fixed fillers form a clique. If $x_{ij}=1$, join $b_j$ to $a_i$ and to every filler in its row. All other edges are absent. On an edge-minimal positive instance of perfect matching, the input is a permutation matrix. The low-edge-count graph is then exactly a minimal BMS witness, with $W$ edges.
 * **High-edge-count graph.** Let $R_i$ indicate that row $i$ consists entirely of ones, and let $C_j$ indicate the same for column $j$. Include every edge incident to a filler and no edges within $U$. For $u\in U$, the edges from $u$ to $a_i$ and $b_j$ carry $R_i$ and $C_j$, respectively. Edge $a_i a_{i'}$ carries $R_i\lor R_{i'}$, and edge $b_j b_{j'}$ carries $C_j\lor C_{j'}$. Edge $a_i b_j$ carries $x_{ij}$.
 
-By Hall's theorem, each edge-maximal negative instance of perfect matching is $K_{k,k}$ with a rectangle $S\times T$ deleted, where $|S|+|T|=k+1$. To see this, choose a set $S$ violating Hall's condition. In an edge-maximal negative instance, every edge that could be added while preserving this violation is already present, and the neighborhood of $S$ has exactly $|S|-1$ columns. Conversely, restoring any one edge of the rectangle permits a perfect matching. On such an input, precisely the rows in $S$ and the columns in $T$ fail to be full. The missing edges of the high-edge-count graph form exactly the complete graph on $U\cup\{a_i:i\in S\}\cup\{b_j:j\in T\}$. This set has size $m+1$, so the graph is a negative BMS instance of weight $H$.
+By Hall's theorem, each edge-maximal negative instance of perfect matching is $K_{k,k}$ with a rectangle $S\times T$ deleted, where $|S|+|T|=k+1$. To see this, choose a set $S$ violating Hall's condition. In an edge-maximal negative instance, every edge that could be added while preserving this violation is already present, and the neighborhood of $S$ has exactly $|S|-1$ columns. Conversely, restoring any one edge of the rectangle permits a perfect matching. On such an input, precisely the rows in $S$ and the columns in $T$ fail to be full. The missing edges of the high-edge-count graph form exactly the complete graph on $U\cup\lbrace a_i:i\in S\rbrace\cup\lbrace b_j:j\in T\rbrace$. This set has size $m+1$, so the graph is a negative BMS instance of weight $H$.
 
 Use the threshold $J=[|x|\ge k+1]$ to combine the two graphs. Each output edge is the low-edge-count graph's edge bit OR the conjunction of $J$ with the high-edge-count graph's edge bit. The low-edge-count graph is always a subgraph of the high-edge-count graph. For $k\ge3$, an edge-minimal positive instance has only $k$ edges, while an edge-maximal negative instance has at least $k^2-\lfloor(k+1)^2/4\rfloor>k$ edges. The former therefore maps to weight $W$ and the latter to weight $H$. The entire graph-valued map uses polynomially many monotone gates.
 
@@ -86,7 +113,11 @@ The same proof shows that any encoding assigning the same value to edge counts $
 ### The reverse simulation and the endpoints
 
 If $Q\ge L$, distinct weights in $[W,H]$ have distinct residues. Throughout this interval, monotone gates and the residue decoding can produce each negated input variable by the formula
-$$b_i=\bigvee_{w=W}^{H}\big([|E|\bmod Q=w\bmod Q]\land[|x_{-i}|\ge w]\big)=\neg x_i.$$
+
+$$
+b_i=\bigvee_{w=W}^{H}\big([|E|\bmod Q=w\bmod Q]\land[|x_{-i}|\ge w]\big)=\neg x_i.
+$$
+
 Use a dual-rail transformation on any general circuit to move negations to the inputs, then substitute $b_i$ for each negated variable. Take the AND of the result with $[|x|\ge W]$ and then its OR with $[|x|>H]$. This handles all inputs outside the interval correctly, with polynomial overhead. It gives the simulation at $Q=L$, immediately adjacent to the exponential lower bound at $Q=L-1$.
 
 ## 5. An obstacle to identifying branch variables alone
@@ -95,14 +126,18 @@ Using at most $r$ NOT gates, one can partition the $N+1$ possible input weights 
 
 ## 6. An independent result on how close hard instances can be to the minimum positive weight
 
-Let $W=(m-1)\binom m2+\binom{m-2}2$ and $k=|E(G)|-W$. Reject immediately if $k<0$. On general inputs, BMS can be decided exactly in time $2^{O(k/m)}\operatorname{poly}(N)$. In particular, the running time is polynomial when $k=O(m\log m)$.
+Let $W=(m-1)\binom m2+\binom{m-2}2$ and $k=|E(G)|-W$. Reject immediately if $k<0$. On general inputs, BMS can be decided exactly in time $2^{O(k/m)}\mathrm{poly}(N)$. In particular, the running time is polynomial when $k=O(m\log m)$.
 
-Let $\tau=\lfloor(m-3)/2\rfloor$ and put into $X$ the vertices of degree greater than $m-3+\tau$. If a witness exists, exactly $k$ edges run between blocks. Each vertex in $X$ is incident to at least $\tau-1$ such edges, so reject if $|X|>2k/(\tau-1)$, treating the finitely many small values of $m$ separately. Each remaining vertex is incident to at most $\tau$ cross-block edges. For two such vertices, compare their closed neighborhoods in the **original graph**. If they belong to the same block, the intersection has size at least $m-2$. If they belong to different blocks, the intersection lies in the union of their cross-block neighbors, of size at most $2\tau<m-2$. On a YES input this test recovers exactly the nonempty intersections of the blocks with $V\setminus X$. Reject if the relation is not transitive or if there are more than $m$ classes. Otherwise, add empty classes until there are $m$. Choose which class represents the short block. For each subset $S\subseteq X$, test whether it completes the designated class to a clique of the required size. A subset dynamic program processing the classes in sequence takes $3^{|X|}\operatorname{poly}(N)$ time, giving the claimed bound. Inclusion–exclusion reduces this to $2^{|X|}\operatorname{poly}(N)$. Let $A_i(Y)$ count the subsets of $Y\subseteq X$ that can complete class $i$, and obtain these counts together by the subset zeta transform. Then $\sum_{Y\subseteq X}(-1)^{|X|-|Y|}\prod_i A_i(Y)$ counts the choices that cover $X$. The total number of vertices required to complete the classes is exactly $|X|$, so any such cover is disjoint. On a NO input, acceptance would require an actual partition.
+Let $\tau=\lfloor(m-3)/2\rfloor$ and put into $X$ the vertices of degree greater than $m-3+\tau$. If a witness exists, exactly $k$ edges run between blocks. Each vertex in $X$ is incident to at least $\tau-1$ such edges, so reject if $|X|>2k/(\tau-1)$, treating the finitely many small values of $m$ separately. Each remaining vertex is incident to at most $\tau$ cross-block edges. For two such vertices, compare their closed neighborhoods in the **original graph**. If they belong to the same block, the intersection has size at least $m-2$. If they belong to different blocks, the intersection lies in the union of their cross-block neighbors, of size at most $2\tau<m-2$. On a YES input this test recovers exactly the nonempty intersections of the blocks with $V\setminus X$. Reject if the relation is not transitive or if there are more than $m$ classes. Otherwise, add empty classes until there are $m$. Choose which class represents the short block. For each subset $S\subseteq X$, test whether it completes the designated class to a clique of the required size. A subset dynamic program processing the classes in sequence takes $3^{|X|}\mathrm{poly}(N)$ time, giving the claimed bound. Inclusion–exclusion reduces this to $2^{|X|}\mathrm{poly}(N)$. Let $A_i(Y)$ count the subsets of $Y\subseteq X$ that can complete class $i$, and obtain these counts together by the subset zeta transform. Then $\sum_{Y\subseteq X}(-1)^{|X|-|Y|}\prod_i A_i(Y)$ counts the choices that cover $X$. The total number of vertices required to complete the classes is exactly $|X|$, so any such cover is disjoint. On a NO input, acceptance would require an actual partition.
 
 Conversely, for every fixed $\delta>0$, 3-COLORING can be encoded on a single explicit edge-count layer at distance at most $O(m^{1+\delta})$ above $W$. Even the degree of each labeled vertex can be fixed. Given a graph $H$ on $n$ vertices, take $m=\max(2n+6,\lceil n^{\lceil1/\delta\rceil}\rceil)$. Create a $K_{m-2}$, $m-4$ copies of $K_m$, and a core on $3m$ vertices. Inside the core, make three groups of $m-n$ vertices each. Each group is a clique, and there are no edges between distinct groups. Join all three groups to all $3n$ free vertices. To form the graph induced by the free vertices, first adjoin $2n$ isolated vertices to $H$, then take the complement. Each of the three full blocks in the core must contain one whole group and $n$ free vertices. Thus the core can be filled exactly when $H$ is 3-colorable. The $2n$ free filler vertices can balance any proper 3-coloring. The core always contains a $K_{m+n}$, so every NO instance lies outside the original Haken–Cook promise.
 
 To preserve degrees, assign a distinct fixed copy $D_i$ of $K_m$ to each $i\in V(H)$. In $D_i$, reserve a vertex $d_{ij}$ for every $j\ne i$. For each pair $i,j$, if $ij\notin E(H)$, include the core edge $ij$ and the extra edge $d_{ij}d_{ji}$. Otherwise replace those two edges with $i d_{ji}$ and $j d_{ij}$. The two settings contribute equally to the degree of each of the four endpoints. The endpoints of any edge from the core to the outside have no common neighbor. Its outside endpoint is adjacent to only one core vertex, and that core vertex has no other neighbor in the same outside clique. An outside endpoint joined to the core has no paired edge to another outside clique. No triangle can therefore meet both the core and the outside. All target blocks have size at least three, so the original equivalence still holds. The total number of edges is always
-$$W+6mn-3n^2+\binom n2.$$
+
+$$
+W+6mn-3n^2+\binom n2.
+$$
+
 This explains how NP-hard instances can persist at a fixed edge count and even with a fixed degree vector. All inputs of the same weight form an antichain, and on the layer of weight exactly $w$ one has $\neg x_i=[|x_{-i}|\ge w]$. A superpolynomial lower bound for monotone Boolean circuits on this single-layer family would therefore already yield a lower bound for general Boolean circuits. Valiant gave a quantitative slice simulation. Rosenbloom proved that monotone real circuits of linear size compute every slice function. The original counting argument, which covers arbitrary binary monotone real gates, cannot be applied directly here. [Valiant](https://doi.org/10.1137/0215037) · [Rosenbloom](https://web.vu.lt/mif/s.jukna/boolean/Rosenbloom.pdf)
 
 ## Finite checks
