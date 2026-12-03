@@ -6,19 +6,19 @@ Let $v=m^2-2$ and $N=\binom v2$. We have $\mathrm{BMS}_m(G)=1$ if and only if th
 
 ## 1. Three results
 
-1. For every fixed $D>0$ and all sufficiently large $m$, every correct circuit of size at most $N^D$ satisfies
+**1.** For every fixed $D>0$ and all sufficiently large $m$, every correct circuit of size at most $N^D$ satisfies
 
-   $$
-   r+t\ge \log N-2\log\log N-2\log\log\log N-O_D(1).
-   $$
+$$
+r+t\ge \log N-2\log\log N-2\log\log\log N-O_D(1).
+$$
 
-2. For every fixed $K>0$ and all sufficiently large $m$, every circuit that correctly computes $\mathrm{BMS}_m$ and has depth at most $K\log N$ satisfies the stronger necessary condition
+**2.** For every fixed $K>0$ and all sufficiently large $m$, every circuit that correctly computes $\mathrm{BMS}_m$ and has depth at most $K\log N$ satisfies the stronger necessary condition
 
-   $$
-   r+t\ge \log N-\log\log N-O_K(1).
-   $$
+$$
+r+t\ge \log N-\log\log N-O_K(1).
+$$
 
-3. Let $r=0$, $W=(m-1)\binom m2+\binom{m-2}2$, and $H=N-\binom{m+1}2$. If the circuit receives the full residue of the edge count modulo $Q$ for free, with arbitrary decoding, then its size is at least $2^{\Omega(N^{1/8})}$ for every $1\le Q\le H-W$. Starting at the next integer, $Q=H-W+1$, the model can simulate any given general Boolean circuit for BMS with polynomial overhead.
+**3.** Let $r=0$, $W=(m-1)\binom m2+\binom{m-2}2$, and $H=N-\binom{m+1}2$. If the circuit receives the full residue of the edge count modulo $Q$ for free, with arbitrary decoding, then its size is at least $2^{\Omega(N^{1/8})}$ for every $1\le Q\le H-W$. Starting at the next integer, $Q=H-W+1$, the model can simulate any given general Boolean circuit for BMS with polynomial overhead.
 
 The first two bounds allow ordinary NOT gates and an arbitrary encoding of the edge count simultaneously. In the third result the circuit is monotone in the edge bits once the advice is fixed, and the boundary in the modulus is exact. Whether BMS has polynomial-size general Boolean circuits remains open.
 
